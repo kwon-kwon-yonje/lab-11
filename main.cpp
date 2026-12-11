@@ -85,7 +85,7 @@ int main()
     using namespace kwonyonje2649061;
     dayOfYear d;
 
-    std::ifstream fin{"dayfYearData.txt"};
+    std::ifstream fin{"dayOfYearData.txt"};
     if (fin.fail())
     {
          std::cout<< "Input file opening failed.\n";
@@ -94,9 +94,10 @@ int main()
 
     std::streambuf* origBuf{ std::cout.rdbuf() };
     std::cout.rdbuf(nullptr);
-    fin >> d;
+
     std::cout.rdbuf(origBuf);
     std::ofstream fout;
+    
     std::string fileName;
     std::cout<< "Enter output file name: ";
     std::cin>> fileName;
