@@ -85,9 +85,9 @@ namespace kwonyonje2649061
 		updateDay();
 		testDay();
 	}
-	void print(std::ostream& os = std::cout, dayOfYear& d) const
+	void print(std::ostream& os = std::cout) const
 	{
-		switch(d.month)
+		switch(month)
 		{
 		case 1: os << "Jan. "; break;
 		case 2: os << "Feb. "; break;
@@ -107,22 +107,7 @@ namespace kwonyonje2649061
 	}
 	friend std::ostream& operator<<(std::ostream& os, const dayOfYear& d)
 	{
-		switch(d.month)
-		{
-		case 1: os << "Jan. "; break;
-		case 2: os << "Feb. "; break;
-		case 3: os << "Mar. "; break;
-		case 4: os << "Apr. "; break;
-		case 5: os << "May. "; break;
-		case 6: os << "Jun. "; break;
-		case 7: os << "Jul. "; break;
-		case 8: os << "Aug. "; break;
-		case 9: os << "Sep. "; break;
-		case 10: os << "Oct. "; break;
-		case 11: os << "Nov. "; break;
-		case 12: os << "Dec. "; break;
-		} 
-		os << d.day << "\n";
+		d.print(os);
 		return os;
 	}
 	int getMonth() const {return month;}

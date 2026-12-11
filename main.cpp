@@ -1,7 +1,7 @@
 #include <iostream>
 #include "dayOfYear.h"
 #include <fstream>
-#include <stream>
+#include <vector>
 
 // 1. 본인이름학번의 네임스페이스
 
@@ -18,15 +18,19 @@ namespace kwonyonje2649061
     {
         std::vector<dayOfYear> v;
 
-     
         std::streambuf* origBuf{ std::cout.rdbuf() };
         std::cout.rdbuf(nullptr);
+
+        dayOfYear d;
         while(fin>>d)
             {
                 v.push_back(d);
             }
 
         std::cout.rdbuf(origBuf);
+
+        for (const auto& vi : v)
+            fout << vi;
     }
 }
 
